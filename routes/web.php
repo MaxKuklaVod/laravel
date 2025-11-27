@@ -1,17 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PostController; 
 use App\Http\Controllers\FormController; 
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Роут для отображения формы (GET-запрос)
+// Старые роуты из Части 1 (оставляем, чтобы ничего не сломать)
 Route::get('/form', [FormController::class, 'showForm'])->name('form.show');
-
-// Роут для обработки отправленной формы (POST-запрос)
 Route::post('/form', [FormController::class, 'submitForm'])->name('form.submit');
-
-// Роут для отображения всех собранных данных (GET-запрос)
 Route::get('/data', [FormController::class, 'showData'])->name('data.show');
+
+// Магия Laravel: Ресурсный роут
+// Эта ОДНА строка создает сразу 7 маршрутов для всех стандартных действий CRUD
+Route::resource('posts', PostController::class);
