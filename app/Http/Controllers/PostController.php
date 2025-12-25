@@ -31,6 +31,7 @@ class PostController extends Controller
             'tags' => 'nullable|array',
             'tags.*' => 'exists:tags,id',
             'is_published' => 'boolean', 
+            'published_at' => 'nullable|date',
         ]);
 
         $post = Post::create($validated);
@@ -66,6 +67,7 @@ class PostController extends Controller
             'category_id' => 'required|exists:categories,id',
             'tags' => 'nullable|array',
             'is_published' => 'boolean',
+            'published_at' => 'nullable|date',
         ]);
         
         $post->update($validated);

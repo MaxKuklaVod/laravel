@@ -40,6 +40,43 @@
             </div>
         </div>
 
+        <hr class="mt-5">
+
+        <!-- Секция комментариев -->
+        <h3>Комментарии ({{ $post->comments->where('is_approved', true)->count() }})</h3>
+
+        <!-- Список комментариев -->
+        @foreach($post->comments as $comment)
+            <div class="card mb-2 {{ !$comment->is_approved ? 'border-warning' : '' }}">
+                <div class="card-body">
+                    <p class="mb-1">{{ $comment->content }}</p>
+                    <small class="text-muted">{{ $comment->created_at->diffForHumans() }}</small>
+
+                    @if(!$comment->is_approved)
+                        <span class="badge bg-warning text-dark">На модерации</span>
+                        <!-- Кнопка одобрения -->
+                        <form action="{{ route('comments.approve', $comment) }}" method="POST" class="d-inline ms-3">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="btn btn-sm btn-success">Одобрить</button>
+                        </form>
+                    @endif
+                </div>
+            </div>
+        @endforeach
+
+        <!-- Форма добавления комментария -->
+        <div class="mt-4">
+            <h4>Оставить комментарий</h4>
+            <form action="{{ route('comments.store', $post) }}" method="POST">
+                @csrf
+                <div class="mb-3">
+                    <textarea name="content" class="form-control" rows="3" required placeholder="Ваше мнение..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+
         <div class="card-footer">
             <a href="{{ route('posts.index') }}" class="btn btn-secondary">Назад к списку</a>
             <a href="{{ route('posts.edit', $post->id) }}" class="btn btn-warning">Редактировать</a>

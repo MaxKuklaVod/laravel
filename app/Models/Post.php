@@ -8,9 +8,11 @@ class Post extends Model
 {
     use HasFactory, SoftDeletes; // Используем трейт
 
-    protected $fillable = ['category_id', 'title', 'content', 'is_published'];
+    protected $fillable = ['category_id', 'title', 'content', 'is_published', 'published_at'];
+
     protected $casts = [
-        'is_published' => 'boolean', // Приводим значение к boolean
+        'is_published' => 'boolean',
+        'published_at' => 'datetime', // Важно для работы с датами
     ];
 
     // Связь BelongsTo: Пост принадлежит одной категории
@@ -35,5 +37,10 @@ class Post extends Model
     public function scopePublished($query)
     {
         return $query->where('is_published', true);
+    }
+    
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 }

@@ -56,6 +56,13 @@
             <textarea class="form-control" id="content" name="content" rows="5" required>{{ old('content', $post->content) }}</textarea>
         </div>
 
+        <div class="mb-3">
+            <label for="published_at" class="form-label">Дата отложенной публикации</label>
+            <input type="datetime-local" class="form-control" id="published_at" name="published_at" 
+                value="{{ old('published_at', isset($post) && $post->published_at ? $post->published_at->format('Y-m-d\TH:i') : '') }}">
+            <div class="form-text">Если указать дату в будущем и снять галочку "Опубликовать", пост опубликуется автоматически.</div>
+        </div>
+
         <div class="mb-3 form-check">
             <input type="hidden" name="is_published" value="0">
             <input type="checkbox" class="form-check-input" id="is_published" name="is_published" value="1" 
